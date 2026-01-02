@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { CobaltLogo } from '@/components/icons';
 import { SearchInput } from './search-input';
 import { ThemeToggle } from './theme-toggle';
+import { Tv } from 'lucide-react';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -22,7 +23,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    // Add more links here if needed, e.g., /movies, /tv
+    { name: 'TV Shows', href: '/tv' },
   ];
 
   return (
