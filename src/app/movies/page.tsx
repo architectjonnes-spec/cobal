@@ -3,17 +3,39 @@ import {
   getPopularMovies,
   getTopRatedMovies,
   getUpcomingMovies,
+  getMoviesByGenre,
 } from '@/lib/tmdb';
 
 export default async function MoviesPage() {
-  const popularMovies = await getPopularMovies();
-  const topRatedMovies = await getTopRatedMovies();
-  const upcomingMovies = await getUpcomingMovies();
+  const [
+    popularMovies,
+    topRatedMovies,
+    upcomingMovies,
+    actionMovies,
+    comedyMovies,
+    horrorMovies,
+    romanceMovies,
+    scifiMovies,
+  ] = await Promise.all([
+    getPopularMovies(),
+    getTopRatedMovies(),
+    getUpcomingMovies(),
+    getMoviesByGenre(28), // Action
+    getMoviesByGenre(35), // Comedy
+    getMoviesByGenre(27), // Horror
+    getMoviesByGenre(10749), // Romance
+    getMoviesByGenre(878), // Science Fiction
+  ]);
 
   const carousels = [
     { title: 'Popular Movies', items: popularMovies.results },
     { title: 'Top Rated Movies', items: topRatedMovies.results },
     { title: 'Upcoming Movies', items: upcomingMovies.results },
+    { title: 'Action Movies', items: actionMovies.results },
+    { title: 'Comedy Movies', items: comedyMovies.results },
+    { title: 'Horror Movies', items: horrorMovies.results },
+    { title: 'Romance Movies', items: romanceMovies.results },
+    { title: 'Sci-Fi Movies', items: scifiMovies.results },
   ].filter((carousel) => carousel.items.length > 0);
 
   return (
