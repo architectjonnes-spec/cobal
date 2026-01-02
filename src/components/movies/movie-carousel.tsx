@@ -35,8 +35,8 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="ml-12 opacity-0 group-hover:opacity-100 transition-opacity md:opacity-0" />
-        <CarouselNext className="mr-12 opacity-0 group-hover:opacity-100 transition-opacity md:opacity-0" />
+        <CarouselPrevious className="ml-12 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <CarouselNext className="mr-12 opacity-0 group-hover:opacity-100 transition-opacity" />
       </Carousel>
     </section>
   );
