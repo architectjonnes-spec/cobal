@@ -24,7 +24,7 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
           align: 'start',
           loop: true,
         }}
-        className="w-full"
+        className="w-full group"
       >
         <CarouselContent className="-ml-2 md:-ml-4">
           {items.map((item) => (
@@ -36,8 +36,8 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="ml-12" />
-        <CarouselNext className="mr-12" />
+        <CarouselPrevious className="ml-12 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <CarouselNext className="mr-12 opacity-0 group-hover:opacity-100 transition-opacity" />
       </Carousel>
     </section>
   );
