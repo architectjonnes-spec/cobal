@@ -8,7 +8,7 @@ export default function Footer() {
           <CobaltLogo className="h-6" />
         </div>
         <p className="text-center text-sm text-muted-foreground md:text-left">
-          &copy; {new Date().getFullYear()} Cobalt Cinema. All Rights Reserved.
+          &copy; {new Date().getFullYear()} Cobalt. All Rights Reserved.
         </p>
         <p className="text-center text-sm text-muted-foreground">
           Movie data provided by{' '}

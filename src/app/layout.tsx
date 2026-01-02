@@ -19,7 +19,7 @@ const fontHeadline = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Cobalt Cinema',
+  title: 'Cobalt',
   description: 'Your streaming guide for movies and TV shows.',
 };
 
