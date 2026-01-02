@@ -23,6 +23,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
+    { name: 'Movies', href: '/movies' },
     { name: 'TV Shows', href: '/tv' },
   ];
 

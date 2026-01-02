@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Tv, Search, Bookmark } from 'lucide-react';
+import { Home, Tv, Search, Bookmark, Film } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -12,6 +12,7 @@ export function BottomNav() {
 
   const navLinks = [
     { name: 'Home', href: '/', icon: Home },
+    { name: 'Movies', href: '/movies', icon: Film },
     { name: 'TV Shows', href: '/tv', icon: Tv },
     { name: 'Search', href: '/search', icon: Search },
     { name: 'My List', href: '/my-list', icon: Bookmark },
@@ -29,12 +30,12 @@ export function BottomNav() {
             key={link.href}
             href={link.href}
             className={cn(
-              'flex flex-col items-center gap-1 p-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary',
-              pathname === link.href && 'text-primary'
+              'flex flex-col items-center justify-center gap-1 p-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary w-1/5',
+              (pathname === link.href || (link.href === '/movies' && pathname.startsWith('/movie'))) && 'text-primary'
             )}
           >
             <link.icon className="h-6 w-6" />
-            <span>{link.name}</span>
+            <span className="text-center">{link.name}</span>
           </Link>
         ))}
       </div>
