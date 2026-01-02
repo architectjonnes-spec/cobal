@@ -6,7 +6,7 @@ export default function MyListPage() {
       <List className="h-16 w-16 text-muted-foreground" />
       <h2 className="text-3xl font-headline font-bold">My List</h2>
       <p className="text-lg text-muted-foreground">
-        You haven&apos;t added any movies or TV shows to your list yet.
+        You haven't added any movies or TV shows to your list yet.
       </p>
     </div>
   );
