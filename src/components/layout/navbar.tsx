@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { CobaltLogo } from '@/components/icons';
 import { SearchInput } from './search-input';
+import { ThemeToggle } from './theme-toggle';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -53,6 +54,7 @@ export default function Navbar() {
         </div>
         <div className="flex items-center gap-4">
           <SearchInput />
+          <ThemeToggle />
         </div>
       </div>
     </header>
