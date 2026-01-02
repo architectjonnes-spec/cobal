@@ -1,4 +1,4 @@
-import type { Credits, Genre, MediaItem, Movie, PaginatedResponse, TVShow, VideoResponse } from './types';
+import type { Credits, Genre, GenreResponse, MediaItem, Movie, PaginatedResponse, TVShow, VideoResponse } from './types';
 
 const API_KEY = '5a29358c68bb2ecb1bcc2b387dae70f7';
 const API_BASE_URL = 'https://api.themoviedb.org/3';
@@ -36,6 +36,8 @@ export const getPopularTvShows = (page = '1') => fetchFromTMDB<PaginatedResponse
 export const getTopRatedTvShows = (page = '1') => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/top_rated', { page });
 export const getMoviesByGenre = (genreId: number, page = '1') => fetchFromTMDB<PaginatedResponse<Movie>>('discover/movie', { with_genres: String(genreId), page });
 export const getTvShowsByGenre = (genreId: number, page = '1') => fetchFromTMDB<PaginatedResponse<TVShow>>('discover/tv', { with_genres: String(genreId), page });
+export const getMovieGenres = () => fetchFromTMDB<GenreResponse>('genre/movie/list');
+export const getTvShowGenres = () => fetchFromTMDB<GenreResponse>('genre/tv/list');
 
 // Detail Fetchers
 export const getMovieDetails = (id: string) => fetchFromTMDB<Movie>(`movie/${id}`);

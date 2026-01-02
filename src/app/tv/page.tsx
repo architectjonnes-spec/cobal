@@ -3,105 +3,70 @@
 import { InfiniteMovieCarousel } from '@/components/movies/infinite-movie-carousel';
 import {
   getPopularTvShows,
-  getTopRatedTvShows,
   getTvShowsByGenre,
+  getTvShowGenres,
 } from '@/lib/tmdb';
 import { useEffect, useState } from 'react';
-import type { MediaItem, PaginatedResponse } from '@/lib/types';
+import type { MediaItem, Genre } from '@/lib/types';
 import Loading from '../loading';
-
-interface CarouselData {
-  title: string;
-  items: MediaItem[];
-  fetcher: (page: string) => Promise<PaginatedResponse<MediaItem>>;
-}
+import { GenreFilter } from '@/components/movies/genre-filter';
 
 export default function TvShowsPage() {
-  const [carousels, setCarousels] = useState<CarouselData[]>([]);
+  const [initialItems, setInitialItems] = useState<MediaItem[]>([]);
+  const [genres, setGenres] = useState<Genre[]>([]);
+  const [selectedGenre, setSelectedGenre] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchInitialData = async () => {
-      const [
-        popularTvShows,
-        topRatedTvShows,
-        actionShows,
-        comedyShows,
-        dramaShows,
-        scifiShows,
-        realityShows,
-      ] = await Promise.all([
+      setLoading(true);
+      const [initialShows, genresData] = await Promise.all([
         getPopularTvShows(),
-        getTopRatedTvShows(),
-        getTvShowsByGenre(10759),
-        getTvShowsByGenre(35),
-        getTvShowsByGenre(18),
-        getTvShowsByGenre(10765),
-        getTvShowsByGenre(10764),
+        getTvShowGenres(),
       ]);
-
-      const initialCarousels: CarouselData[] = [
-        {
-          title: 'Popular TV Shows',
-          items: popularTvShows.results,
-          fetcher: (page) => getPopularTvShows(page),
-        },
-        {
-          title: 'Top Rated TV Shows',
-          items: topRatedTvShows.results,
-          fetcher: (page) => getTopRatedTvShows(page),
-        },
-        {
-          title: 'Action & Adventure',
-          items: actionShows.results,
-          fetcher: (page) => getTvShowsByGenre(10759, page),
-        },
-        {
-          title: 'Comedy',
-          items: comedyShows.results,
-          fetcher: (page) => getTvShowsByGenre(35, page),
-        },
-        {
-          title: 'Drama',
-          items: dramaShows.results,
-          fetcher: (page) => getTvShowsByGenre(18, page),
-        },
-        {
-          title: 'Sci-Fi & Fantasy',
-          items: scifiShows.results,
-          fetcher: (page) => getTvShowsByGenre(10765, page),
-        },
-        {
-          title: 'Reality',
-          items: realityShows.results,
-          fetcher: (page) => getTvShowsByGenre(10764, page),
-        },
-      ].filter((carousel) => carousel.items.length > 0);
-
-      setCarousels(initialCarousels);
+      setInitialItems(initialShows.results);
+      setGenres(genresData.genres);
       setLoading(false);
     };
 
     fetchInitialData();
   }, []);
 
+  const handleGenreChange = (genreId: number | null) => {
+    setSelectedGenre(genreId);
+  };
+
+  const fetcher = (page: string) => {
+    return selectedGenre
+      ? getTvShowsByGenre(selectedGenre, page)
+      : getPopularTvShows(page);
+  };
+
+  const title = selectedGenre
+    ? genres.find((g) => g.id === selectedGenre)?.name || 'TV Shows'
+    : 'Popular TV Shows';
+
   if (loading) {
     return <Loading />;
   }
 
   return (
-    <div className="flex flex-col space-y-12 py-12 container mx-auto px-4 md:px-6 mt-16">
-      <h1 className="text-3xl md:text-5xl font-headline font-bold">
-        TV Shows
-      </h1>
-      {carousels.map((carousel) => (
-        <InfiniteMovieCarousel
-          key={carousel.title}
-          title={carousel.title}
-          initialItems={carousel.items}
-          fetcher={carousel.fetcher}
+    <div className="flex flex-col space-y-8 py-12 container mx-auto px-4 md:px-6 mt-16">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h1 className="text-3xl md:text-5xl font-headline font-bold">TV Shows</h1>
+        <GenreFilter
+          genres={genres}
+          selectedGenre={selectedGenre}
+          onGenreChange={handleGenreChange}
+          title="All TV Show Genres"
         />
-      ))}
+      </div>
+      <InfiniteMovieCarousel
+        key={selectedGenre ? String(selectedGenre) : 'popular'}
+        title={title}
+        initialItems={[]}
+        fetcher={fetcher}
+      />
     </div>
   );
 }

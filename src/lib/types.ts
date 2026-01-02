@@ -38,6 +38,10 @@ export interface Genre {
   name: string;
 }
 
+export interface GenreResponse {
+  genres: Genre[];
+}
+
 export interface CastMember {
   id: number;
   name: string;
