@@ -5,23 +5,45 @@ import {
   getPopularMovies,
   getPopularTvShows,
   getTopRatedMovies,
+  getTopRatedTvShows,
   getTrending,
 } from '@/lib/tmdb';
 import type { Movie, TVShow } from '@/lib/types';
 
 export default async function Home() {
-  const trending = await getTrending('day');
-  const topRated = await getTopRatedMovies();
-  const popularMovies = await getPopularMovies();
-  const popularTvShows = await getPopularTvShows();
+  const [
+    trending,
+    topRatedMovies,
+    popularMovies,
+    popularTvShows,
+    topRatedTvShows,
+    actionMovies,
+    adventureMovies,
+    comedyMovies,
+    horrorMovies,
+    romanceMovies,
+    scifiMovies,
+    thrillerMovies,
+    animationMovies,
+    documentaryMovies,
+  ] = await Promise.all([
+    getTrending('day'),
+    getTopRatedMovies(),
+    getPopularMovies(),
+    getPopularTvShows(),
+    getTopRatedTvShows(),
+    getMoviesByGenre(28), // Action
+    getMoviesByGenre(12), // Adventure
+    getMoviesByGenre(35), // Comedy
+    getMoviesByGenre(27), // Horror
+    getMoviesByGenre(10749), // Romance
+    getMoviesByGenre(878), // Science Fiction
+    getMoviesByGenre(53), // Thriller
+    getMoviesByGenre(16), // Animation
+    getMoviesByGenre(99), // Documentary
+  ]);
 
-  // Genre IDs from TMDB
-  const actionMovies = await getMoviesByGenre(28);
-  const adventureMovies = await getMoviesByGenre(12);
-  const comedyMovies = await getMoviesByGenre(35);
-  const horrorMovies = await getMoviesByGenre(80);
-
-  const heroMovie = topRated.results[Math.floor(Math.random() * topRated.results.length)];
+  const heroMovie = topRatedMovies.results[Math.floor(Math.random() * topRatedMovies.results.length)];
 
   const displayedIds = new Set<number>();
 
@@ -35,13 +57,19 @@ export default async function Home() {
 
   const carousels = [
     { title: 'Trending Now', items: addAndFilter(trending.results) },
-    { title: 'Top Rated Movies', items: addAndFilter(topRated.results) },
+    { title: 'Top Rated Movies', items: addAndFilter(topRatedMovies.results) },
     { title: 'Popular Movies', items: addAndFilter(popularMovies.results) },
     { title: 'Popular TV Shows', items: addAndFilter(popularTvShows.results) },
-    { title: 'Action Movies', items: addAndFilter(actionMovies.results) },
-    { title: 'Adventure Movies', items: addAndFilter(adventureMovies.results) },
-    { title: 'Comedy Movies', items: addAndFilter(comedyMovies.results) },
-    { title: 'Horror Movies', items: addAndFilter(horrorMovies.results) },
+    { title: 'Top Rated TV Shows', items: addAndFilter(topRatedTvShows.results) },
+    { title: 'Action', items: addAndFilter(actionMovies.results) },
+    { title: 'Adventure', items: addAndFilter(adventureMovies.results) },
+    { title: 'Comedy', items: addAndFilter(comedyMovies.results) },
+    { title: 'Horror', items: addAndFilter(horrorMovies.results) },
+    { title: 'Romance', items: addAndFilter(romanceMovies.results) },
+    { title: 'Sci-Fi', items: addAndFilter(scifiMovies.results) },
+    { title: 'Thrillers', items: addAndFilter(thrillerMovies.results) },
+    { title: 'Animation', items: addAndFilter(animationMovies.results) },
+    { title: 'Documentaries', items: addAndFilter(documentaryMovies.results) },
   ].filter(carousel => carousel.items.length > 0);
 
   return (

@@ -12,30 +12,42 @@ export default async function MoviesPage() {
     topRatedMovies,
     upcomingMovies,
     actionMovies,
+    adventureMovies,
     comedyMovies,
     horrorMovies,
     romanceMovies,
     scifiMovies,
+    thrillerMovies,
+    animationMovies,
+    documentaryMovies,
   ] = await Promise.all([
     getPopularMovies(),
     getTopRatedMovies(),
     getUpcomingMovies(),
     getMoviesByGenre(28), // Action
+    getMoviesByGenre(12), // Adventure
     getMoviesByGenre(35), // Comedy
     getMoviesByGenre(27), // Horror
     getMoviesByGenre(10749), // Romance
     getMoviesByGenre(878), // Science Fiction
+    getMoviesByGenre(53), // Thriller
+    getMoviesByGenre(16), // Animation
+    getMoviesByGenre(99), // Documentary
   ]);
 
   const carousels = [
     { title: 'Popular Movies', items: popularMovies.results },
     { title: 'Top Rated Movies', items: topRatedMovies.results },
     { title: 'Upcoming Movies', items: upcomingMovies.results },
-    { title: 'Action Movies', items: actionMovies.results },
-    { title: 'Comedy Movies', items: comedyMovies.results },
-    { title: 'Horror Movies', items: horrorMovies.results },
-    { title: 'Romance Movies', items: romanceMovies.results },
-    { title: 'Sci-Fi Movies', items: scifiMovies.results },
+    { title: 'Action', items: actionMovies.results },
+    { title: 'Adventure', items: adventureMovies.results },
+    { title: 'Comedy', items: comedyMovies.results },
+    { title: 'Horror', items: horrorMovies.results },
+    { title: 'Romance', items: romanceMovies.results },
+    { title: 'Sci-Fi', items: scifiMovies.results },
+    { title: 'Thrillers', items: thrillerMovies.results },
+    { title: 'Animation', items: animationMovies.results },
+    { title: 'Documentaries', items: documentaryMovies.results },
   ].filter((carousel) => carousel.items.length > 0);
 
   return (

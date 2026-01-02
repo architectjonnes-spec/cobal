@@ -35,6 +35,7 @@ export const getUpcomingMovies = () => fetchFromTMDB<PaginatedResponse<Movie>>('
 export const getPopularTvShows = () => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/popular');
 export const getTopRatedTvShows = () => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/top_rated');
 export const getMoviesByGenre = (genreId: number) => fetchFromTMDB<PaginatedResponse<Movie>>('discover/movie', { with_genres: String(genreId) });
+export const getTvShowsByGenre = (genreId: number) => fetchFromTMDB<PaginatedResponse<TVShow>>('discover/tv', { with_genres: String(genreId) });
 
 // Detail Fetchers
 export const getMovieDetails = (id: string) => fetchFromTMDB<Movie>(`movie/${id}`);
