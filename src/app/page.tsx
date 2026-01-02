@@ -10,7 +10,7 @@ import {
 import type { Movie, TVShow } from '@/lib/types';
 
 export default async function Home() {
-  const trending = await getTrending('all');
+  const trending = await getTrending('day');
   const topRated = await getTopRatedMovies();
   const popularMovies = await getPopularMovies();
   const popularTvShows = await getPopularTvShows();
