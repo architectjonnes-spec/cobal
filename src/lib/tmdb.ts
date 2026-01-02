@@ -29,13 +29,13 @@ export function getImageUrl(path: string | null, size: 'w500' | 'w780' | 'w1280'
 
 // Generic Fetchers
 export const getTrending = (time_window: 'day' | 'week') => fetchFromTMDB<PaginatedResponse<MediaItem>>(`trending/all/${time_window}`);
-export const getPopularMovies = () => fetchFromTMDB<PaginatedResponse<Movie>>('movie/popular');
-export const getTopRatedMovies = () => fetchFromTMDB<PaginatedResponse<Movie>>('movie/top_rated');
-export const getUpcomingMovies = () => fetchFromTMDB<PaginatedResponse<Movie>>('movie/upcoming');
-export const getPopularTvShows = () => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/popular');
-export const getTopRatedTvShows = () => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/top_rated');
-export const getMoviesByGenre = (genreId: number) => fetchFromTMDB<PaginatedResponse<Movie>>('discover/movie', { with_genres: String(genreId) });
-export const getTvShowsByGenre = (genreId: number) => fetchFromTMDB<PaginatedResponse<TVShow>>('discover/tv', { with_genres: String(genreId) });
+export const getPopularMovies = (page = '1') => fetchFromTMDB<PaginatedResponse<Movie>>('movie/popular', { page });
+export const getTopRatedMovies = (page = '1') => fetchFromTMDB<PaginatedResponse<Movie>>('movie/top_rated', { page });
+export const getUpcomingMovies = (page = '1') => fetchFromTMDB<PaginatedResponse<Movie>>('movie/upcoming', { page });
+export const getPopularTvShows = (page = '1') => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/popular', { page });
+export const getTopRatedTvShows = (page = '1') => fetchFromTMDB<PaginatedResponse<TVShow>>('tv/top_rated', { page });
+export const getMoviesByGenre = (genreId: number, page = '1') => fetchFromTMDB<PaginatedResponse<Movie>>('discover/movie', { with_genres: String(genreId), page });
+export const getTvShowsByGenre = (genreId: number, page = '1') => fetchFromTMDB<PaginatedResponse<TVShow>>('discover/tv', { with_genres: String(genreId), page });
 
 // Detail Fetchers
 export const getMovieDetails = (id: string) => fetchFromTMDB<Movie>(`movie/${id}`);

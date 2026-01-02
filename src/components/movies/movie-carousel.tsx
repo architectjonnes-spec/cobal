@@ -22,7 +22,6 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
       <Carousel
         opts={{
           align: 'start',
-          loop: true,
         }}
         className="w-full group"
       >
