@@ -2,26 +2,36 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Tv, Search, Bookmark, Film } from 'lucide-react';
+import { Home, Tv, Search, Bookmark, Film, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useAuth } from '@/context/auth-context';
 
 export function BottomNav() {
   const pathname = usePathname();
   const isMobile = useIsMobile();
+  const { user } = useAuth();
 
-  const navLinks = [
+  let navLinks = [
     { name: 'Home', href: '/', icon: Home },
     { name: 'Movies', href: '/movies', icon: Film },
     { name: 'TV Shows', href: '/tv', icon: Tv },
     { name: 'Search', href: '/search', icon: Search },
-    { name: 'My List', href: '/my-list', icon: Bookmark },
   ];
 
-  if (!isMobile) {
+  if (user) {
+    navLinks.push({ name: 'My List', href: '/my-list', icon: Bookmark });
+  } else {
+    navLinks.push({ name: 'Login', href: '/login', icon: User });
+  }
+  
+  const hideBottomNav = pathname === '/login' || pathname === '/signup';
+
+
+  if (!isMobile || hideBottomNav) {
     return null;
   }
-
+  
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm md:hidden">
       <div className="flex h-16 items-center justify-around">
