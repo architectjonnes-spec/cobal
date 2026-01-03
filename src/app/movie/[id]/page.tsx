@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Clock, Star, Film, Bookmark, X } from 'lucide-react';
+import { Calendar, Clock, Star, Film, Bookmark } from 'lucide-react';
 import {
   getMovieDetails,
   getMovieCredits,
@@ -34,7 +34,6 @@ export default function MovieDetailsPage() {
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const [data, setData] = useState<MovieDetailsData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showPlayer, setShowPlayer] = useState(false);
 
   useEffect(() => {
     async function fetchData() {
@@ -126,9 +125,6 @@ export default function MovieDetailsPage() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
-               <Button onClick={() => setShowPlayer(true)} size="lg">
-                  <Film className="mr-2 h-5 w-5" /> Watch Now
-                </Button>
               {trailer && (
                 <Button asChild variant="outline" size="lg">
                   <a href={`https://www.youtube.com/watch?v=${trailer.key}`} target="_blank" rel="noopener noreferrer">
@@ -144,22 +140,11 @@ export default function MovieDetailsPage() {
             <p className="mt-6 text-lg text-muted-foreground">{movie.overview}</p>
           </div>
         </div>
-
-        {showPlayer && (
-          <div className="mt-12">
-            <div className="relative">
-              <VideoPlayer src={streamUrl} title={`Watch ${movie.title}`} />
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute -top-4 -right-4 bg-background rounded-full z-20"
-                onClick={() => setShowPlayer(false)}
-              >
-                <X className="h-6 w-6" />
-              </Button>
-            </div>
-          </div>
-        )}
+        
+        <div className="mt-12">
+            <h2 className="text-3xl font-headline font-bold mb-4">Watch Now</h2>
+            <VideoPlayer src={streamUrl} title={`Watch ${movie.title}`} />
+        </div>
 
         <div className="mt-12">
             <CastList cast={credits.cast} />

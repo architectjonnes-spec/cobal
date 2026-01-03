@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getImageUrl } from '@/lib/tmdb';
 import { isMovie, type MediaItem } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { PlayCircle, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 
 interface HeroBannerProps {
   item: MediaItem;
@@ -12,7 +12,6 @@ interface HeroBannerProps {
 export function HeroBanner({ item }: HeroBannerProps) {
   const title = isMovie(item) ? item.title : item.name;
   const href = isMovie(item) ? `/movie/${item.id}` : `/tv/${item.id}`;
-  const watchHref = isMovie(item) ? `/watch/movie/${item.id}` : `/watch/tv/${item.id}/1/1`;
 
   return (
     <div className="relative h-[60vh] md:h-[85vh] w-full">
@@ -34,12 +33,6 @@ export function HeroBanner({ item }: HeroBannerProps) {
             {item.overview}
           </p>
           <div className="mt-6 flex items-center gap-4">
-            <Button asChild size="lg" className="font-bold">
-              <Link href={watchHref}>
-                <PlayCircle className="mr-2 h-6 w-6" />
-                Watch Now
-              </Link>
-            </Button>
             <Button asChild size="lg" variant="secondary" className="font-bold">
               <Link href={href}>
                 <Info className="mr-2 h-6 w-6" />
