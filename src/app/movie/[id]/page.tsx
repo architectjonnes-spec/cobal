@@ -123,22 +123,6 @@ export default function MovieDetailsPage() {
         </div>
 
         <div className="container -mt-32 md:-mt-48 z-10 mx-auto px-4 md:px-6 pb-12">
-           <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto mb-8 shadow-2xl">
-              <Tabs defaultValue="server1" className="w-full flex flex-col">
-                <TabsList className="m-2 bg-neutral-800 self-center">
-                  <TabsTrigger value="server1">Server 1</TabsTrigger>
-                  <TabsTrigger value="server2">Server 2</TabsTrigger>
-                </TabsList>
-                <TabsContent value="server1" className="flex-grow aspect-video">
-                  <VideoPlayer src={vidsrcUrl} title={`Watch ${movie.title} - Server 1`} />
-                </TabsContent>
-                <TabsContent value="server2" className="flex-grow aspect-video">
-                  <VideoPlayer src={embed2Url} title={`Watch ${movie.title} - Server 2`} />
-                </TabsContent>
-              </Tabs>
-            </div>
-
-
           <div className="flex flex-col md:flex-row gap-8">
             <div className="w-full md:w-1/3 lg:w-1/4">
               <div className="aspect-[2/3] relative rounded-lg overflow-hidden shadow-2xl">
@@ -202,6 +186,22 @@ export default function MovieDetailsPage() {
               </p>
             </div>
           </div>
+          
+           <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto my-12 shadow-2xl">
+              <Tabs defaultValue="server1" className="w-full flex flex-col">
+                <TabsList className="m-2 bg-neutral-800 self-center">
+                  <TabsTrigger value="server1">Server 1</TabsTrigger>
+                  <TabsTrigger value="server2">Server 2</TabsTrigger>
+                </TabsList>
+                <TabsContent value="server1" className="flex-grow aspect-video">
+                  <VideoPlayer src={vidsrcUrl} title={`Watch ${movie.title} - Server 1`} />
+                </TabsContent>
+                <TabsContent value="server2" className="flex-grow aspect-video">
+                  <VideoPlayer src={embed2Url} title={`Watch ${movie.title} - Server 2`} />
+                </TabsContent>
+              </Tabs>
+            </div>
+
 
           <div className="mt-12">
             <CastList cast={credits.cast} />
