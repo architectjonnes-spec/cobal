@@ -17,7 +17,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['var(--font-body)', 'sans-serif'],
+        body: ['var(--font-body)'],
         headline: ['var(--font-headline)', 'sans-serif'],
       },
       colors: {

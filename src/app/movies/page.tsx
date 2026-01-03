@@ -42,7 +42,7 @@ export default function MoviesPage() {
       : getPopularMovies(page);
   };
   
-  const title = selectedGenre
+  const carouselTitle = selectedGenre
   ? genres.find((g) => g.id === selectedGenre)?.name || 'Movies'
   : 'Popular Movies';
 
@@ -64,7 +64,7 @@ export default function MoviesPage() {
       </div>
       <InfiniteMovieCarousel
         key={selectedGenre ? String(selectedGenre) : 'popular'}
-        title={title}
+        title={carouselTitle}
         initialItems={[]}
         fetcher={fetcher}
       />
