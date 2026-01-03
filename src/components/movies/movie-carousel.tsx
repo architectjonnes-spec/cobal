@@ -22,8 +22,9 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
       <Carousel
         opts={{
           align: 'start',
+          dragFree: true,
         }}
-        className="w-full group"
+        className="w-full group relative"
       >
         <CarouselContent className="-ml-2 md:-ml-4">
           {items.map((item) => (
@@ -35,8 +36,8 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="ml-12 opacity-0 group-hover:opacity-100 transition-opacity" />
-        <CarouselNext className="mr-12 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10 ml-4 h-12 w-12 rounded-full bg-black/50 text-white opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:left-4 disabled:opacity-0" />
+        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10 mr-4 h-12 w-12 rounded-full bg-black/50 text-white opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:right-4 disabled:opacity-0" />
       </Carousel>
     </section>
   );
