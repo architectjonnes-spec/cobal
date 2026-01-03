@@ -11,9 +11,20 @@ interface MovieCardProps {
   item: MediaItem;
 }
 
+// Function to create a URL-friendly slug
+function createSlug(title: string, id: number) {
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric chars with -
+    .replace(/^-+|-+$/g, '');   // Remove leading/trailing dashes
+  return `${slug}-${id}`;
+}
+
+
 export function MovieCard({ item }: MovieCardProps) {
-  const href = isMovie(item) ? `/movie/${item.id}` : `/tv/${item.id}`;
   const title = isMovie(item) ? item.title : item.name;
+  const slug = createSlug(title, item.id);
+  const href = isMovie(item) ? `/movie/${slug}` : `/tv/${slug}`;
   const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
 
   return (

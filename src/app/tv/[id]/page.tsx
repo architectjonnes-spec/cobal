@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Tv, Star, Film, Bookmark } from 'lucide-react';
+import { Calendar, Tv, Star, Bookmark } from 'lucide-react';
 import {
   getTvShowDetails,
   getTvShowCredits,
@@ -11,7 +11,12 @@ import {
   getSimilarTvShows,
   getImageUrl,
 } from '@/lib/tmdb';
-import type { TVShow, Credits, VideoResponse, PaginatedResponse } from '@/lib/types';
+import type {
+  TVShow,
+  Credits,
+  VideoResponse,
+  PaginatedResponse,
+} from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -29,48 +34,75 @@ type TVShowDetailsData = {
   recommendations: PaginatedResponse<TVShow>;
 };
 
+// Helper to extract ID from slug
+function getIdFromSlug(slug: string): string | null {
+    const match = slug.match(/-(\d+)$/);
+    return match ? match[1] : null;
+}
+
 export default function TVShowDetailsPage() {
-    const params = useParams();
-    const id = Array.isArray(params.id) ? params.id[0] : params.id;
-    const [data, setData] = useState<TVShowDetailsData | null>(null);
-    const [loading, setLoading] = useState(true);
-    
-    useEffect(() => {
-        async function fetchData() {
-        if (!id) return;
-        try {
-            const [show, credits, videos, similar, recommendations] = await Promise.all([
-                getTvShowDetails(id),
-                getTvShowCredits(id),
-                getTvShowVideos(id),
-                getSimilarTvShows(id),
-                getRecommendedTvShows(id),
-            ]);
-            if (!show) {
-                notFound();
+  const params = useParams();
+  const slug = Array.isArray(params.id) ? params.id[0] : params.id;
+  const [id, setId] = useState<string | null>(null);
+  const [data, setData] = useState<TVShowDetailsData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (slug) {
+        const extractedId = getIdFromSlug(slug);
+        if (extractedId) {
+            setId(extractedId);
+        } else {
+            // Handle case where slug is just an ID for backward compatibility
+            if (!isNaN(Number(slug))) {
+              setId(slug);
+            } else {
+              notFound();
             }
-            setData({ show, credits, videos, similar, recommendations });
-        } catch (error) {
-            console.error("Failed to fetch TV show details:", error);
-            notFound();
-        } finally {
-            setLoading(false);
         }
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    async function fetchData() {
+      if (!id) return;
+      try {
+        setLoading(true);
+        const [show, credits, videos, similar, recommendations] =
+          await Promise.all([
+            getTvShowDetails(id),
+            getTvShowCredits(id),
+            getTvShowVideos(id),
+            getSimilarTvShows(id),
+            getRecommendedTvShows(id),
+          ]);
+        if (!show) {
+          notFound();
         }
-        fetchData();
-    }, [id]);
-
-    if (loading) {
-        return <Loading />;
+        setData({ show, credits, videos, similar, recommendations });
+      } catch (error) {
+        console.error('Failed to fetch TV show details:', error);
+        notFound();
+      } finally {
+        setLoading(false);
+      }
     }
+    fetchData();
+  }, [id]);
 
-    if (!data) {
-        return null;
-    }
+  if (loading) {
+    return <Loading />;
+  }
 
-    const { show, credits, videos, similar, recommendations } = data;
-    const trailer = videos.results.find((v) => v.type === 'Trailer' && v.site === 'YouTube');
-    const streamUrl = `https://vidsrc.to/embed/tv/${show.id}/1/1`;
+  if (!data) {
+    return null;
+  }
+
+  const { show, credits, videos, similar, recommendations } = data;
+  const trailer = videos.results.find(
+    (v) => v.type === 'Trailer' && v.site === 'YouTube'
+  );
+  const streamUrl = `https://vidsrc.to/embed/tv/${show.id}/1/1`;
 
   return (
     <div className="flex flex-col">
@@ -101,7 +133,9 @@ export default function TVShowDetailsPage() {
           </div>
 
           <div className="w-full md:w-2/3 lg:w-3/4 text-foreground pt-8 md:pt-16">
-            <h1 className="text-3xl md:text-5xl font-headline font-bold">{show.name}</h1>
+            <h1 className="text-3xl md:text-5xl font-headline font-bold">
+              {show.name}
+            </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="flex items-center gap-2">
                 <Star className="w-5 h-5 text-primary fill-primary" />
@@ -113,21 +147,27 @@ export default function TVShowDetailsPage() {
                 <span>{new Date(show.first_air_date).getFullYear()}</span>
               </div>
               <Separator orientation="vertical" className="h-5" />
-               <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Tv className="w-5 h-5 text-primary" />
                 <span>{show.number_of_seasons} Seasons</span>
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {show.genres.map((genre) => (
-                <Badge key={genre.id} variant="secondary">{genre.name}</Badge>
+                <Badge key={genre.id} variant="secondary">
+                  {genre.name}
+                </Badge>
               ))}
             </div>
-            
+
             <div className="mt-8 flex flex-wrap gap-4">
               {trailer && (
                 <Button asChild variant="outline" size="lg">
-                  <a href={`https://www.youtube.com/watch?v=${trailer.key}`} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={`https://www.youtube.com/watch?v=${trailer.key}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Watch Trailer
                   </a>
                 </Button>
@@ -137,23 +177,32 @@ export default function TVShowDetailsPage() {
               </Button>
             </div>
 
-            <p className="mt-6 text-lg text-muted-foreground">{show.overview}</p>
+            <p className="mt-6 text-lg text-muted-foreground">
+              {show.overview}
+            </p>
+
+             <div className="mt-8">
+                <VideoPlayer src={streamUrl} title={`Watch ${show.name}`} />
+            </div>
+
           </div>
         </div>
 
         <div className="mt-12">
-            <h2 className="text-3xl font-headline font-bold mb-4">Watch Now</h2>
-            <VideoPlayer src={streamUrl} title={`Watch ${show.name}`} />
-        </div>
-
-        <div className="mt-12">
-            <CastList cast={credits.cast} />
+          <CastList cast={credits.cast} />
         </div>
       </div>
-      
+
       <div className="flex flex-col space-y-12 py-12">
-        {similar.results.length > 0 && <MovieCarousel title="Similar Shows" items={similar.results} />}
-        {recommendations.results.length > 0 && <MovieCarousel title="Recommended Shows" items={recommendations.results} />}
+        {similar.results.length > 0 && (
+          <MovieCarousel title="Similar Shows" items={similar.results} />
+        )}
+        {recommendations.results.length > 0 && (
+          <MovieCarousel
+            title="Recommended Shows"
+            items={recommendations.results}
+          />
+        )}
       </div>
     </div>
   );
