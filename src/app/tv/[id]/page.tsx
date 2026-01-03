@@ -141,24 +141,23 @@ export default function TVShowDetailsPage({ params }: { params: { id: string } }
 
             <p className="mt-6 text-lg text-muted-foreground">{show.overview}</p>
 
+            {showPlayer && (
+              <div className="mt-12">
+                <div className="relative">
+                  <VideoPlayer src={streamUrl} title={`Watch ${show.name}`} />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute -top-4 -right-4 bg-background rounded-full z-20"
+                    onClick={() => setShowPlayer(false)}
+                  >
+                    <X className="h-6 w-6" />
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-
-        {showPlayer && (
-          <div className="mt-12">
-            <div className="relative">
-              <VideoPlayer src={streamUrl} title={`Watch ${show.name}`} />
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute -top-4 -right-4 bg-background rounded-full z-20"
-                onClick={() => setShowPlayer(false)}
-              >
-                <X className="h-6 w-6" />
-              </Button>
-            </div>
-          </div>
-        )}
 
         <div className="mt-12">
             <CastList cast={credits.cast} />
