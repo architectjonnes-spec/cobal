@@ -1,6 +1,8 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Calendar, Clock, Star, Film, Tv, Bookmark } from 'lucide-react';
+import { Calendar, Tv, Star, Film, Bookmark, X } from 'lucide-react';
 import {
   getTvShowDetails,
   getTvShowCredits,
@@ -9,29 +11,64 @@ import {
   getSimilarTvShows,
   getImageUrl,
 } from '@/lib/tmdb';
+import type { TVShow, Credits, VideoResponse, PaginatedResponse } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { MovieCarousel } from '@/components/movies/movie-carousel';
 import { CastList } from '@/components/movies/cast-list';
+import Loading from '@/app/loading';
 import { notFound } from 'next/navigation';
+import { VideoPlayer } from '@/components/movies/video-player';
 
-export default async function TVShowDetailsPage({ params }: { params: { id: string } }) {
-    const [show, credits, videos, similar, recommendations] = await Promise.all([
-        getTvShowDetails(params.id),
-        getTvShowCredits(params.id),
-        getTvShowVideos(params.id),
-        getSimilarTvShows(params.id),
-        getRecommendedTvShows(params.id),
-    ]).catch(() => {
-        notFound();
-    });
+type TVShowDetailsData = {
+  show: TVShow;
+  credits: Credits;
+  videos: VideoResponse;
+  similar: PaginatedResponse<TVShow>;
+  recommendations: PaginatedResponse<TVShow>;
+};
 
-  if (!show) {
-    notFound();
-  }
+export default function TVShowDetailsPage({ params }: { params: { id: string } }) {
+    const [data, setData] = useState<TVShowDetailsData | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [showPlayer, setShowPlayer] = useState(false);
+    
+    useEffect(() => {
+        async function fetchData() {
+        try {
+            const [show, credits, videos, similar, recommendations] = await Promise.all([
+                getTvShowDetails(params.id),
+                getTvShowCredits(params.id),
+                getTvShowVideos(params.id),
+                getSimilarTvShows(params.id),
+                getRecommendedTvShows(params.id),
+            ]);
+            if (!show) {
+                notFound();
+            }
+            setData({ show, credits, videos, similar, recommendations });
+        } catch (error) {
+            console.error("Failed to fetch TV show details:", error);
+            notFound();
+        } finally {
+            setLoading(false);
+        }
+        }
+        fetchData();
+    }, [params.id]);
 
-  const trailer = videos.results.find((v) => v.type === 'Trailer' && v.site === 'YouTube');
+    if (loading) {
+        return <Loading />;
+    }
+
+    if (!data) {
+        return null;
+    }
+
+    const { show, credits, videos, similar, recommendations } = data;
+    const trailer = videos.results.find((v) => v.type === 'Trailer' && v.site === 'YouTube');
+    const streamUrl = `https://vidsrc.to/embed/tv/${show.id}/1/1`;
 
   return (
     <div className="flex flex-col">
@@ -88,10 +125,8 @@ export default async function TVShowDetailsPage({ params }: { params: { id: stri
             <p className="mt-6 text-lg text-muted-foreground">{show.overview}</p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button asChild size="lg">
-                <Link href={`/watch/tv/${show.id}/1/1`}>
-                  <Film className="mr-2 h-5 w-5" /> Watch S1 E1
-                </Link>
+              <Button onClick={() => setShowPlayer(true)} size="lg">
+                <Film className="mr-2 h-5 w-5" /> Watch S1 E1
               </Button>
               {trailer && (
                 <Button asChild variant="outline" size="lg">
@@ -106,6 +141,22 @@ export default async function TVShowDetailsPage({ params }: { params: { id: stri
             </div>
           </div>
         </div>
+
+        {showPlayer && (
+          <div className="mt-12">
+            <div className="relative">
+              <VideoPlayer src={streamUrl} title={`Watch ${show.name}`} />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute -top-4 -right-4 bg-background rounded-full z-20"
+                onClick={() => setShowPlayer(false)}
+              >
+                <X className="h-6 w-6" />
+              </Button>
+            </div>
+          </div>
+        )}
 
         <div className="mt-12">
             <CastList cast={credits.cast} />
