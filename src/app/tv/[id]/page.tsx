@@ -27,6 +27,7 @@ import Loading from '@/app/loading';
 import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { addToContinueWatching } from '@/components/movies/continue-watching';
 
 
 type TVShowDetailsData = {
@@ -76,6 +77,8 @@ export default function TVShowDetailsPage() {
           ]);
         if (!show) {
           notFound();
+        } else {
+            addToContinueWatching(show);
         }
         setData({ show, credits, videos, similar, recommendations });
       } catch (error) {

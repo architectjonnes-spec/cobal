@@ -9,6 +9,7 @@ import {
   getTrending,
 } from '@/lib/tmdb';
 import type { Movie, TVShow } from '@/lib/types';
+import { ContinueWatching } from '@/components/movies/continue-watching';
 
 export default async function Home() {
   const [
@@ -74,6 +75,7 @@ export default async function Home() {
     <div className="flex flex-col">
       <HeroBanner items={heroMovies} />
       <div className="flex flex-col space-y-12 py-12">
+        <ContinueWatching />
         {carousels.map((carousel) => (
           <MovieCarousel
             key={carousel.title}
