@@ -43,9 +43,9 @@ export default async function Home() {
     getMoviesByGenre(99), // Documentary
   ]);
 
-  const heroMovie = topRatedMovies.results[Math.floor(Math.random() * topRatedMovies.results.length)];
+  const heroMovies = topRatedMovies.results.slice(0, 5); // Take top 5 for hero
 
-  const displayedIds = new Set<number>();
+  const displayedIds = new Set<number>(heroMovies.map(m => m.id));
 
   const addAndFilter = (items: (Movie | TVShow)[]) => {
     const uniqueItems = items.filter((item) => !displayedIds.has(item.id));
@@ -53,8 +53,6 @@ export default async function Home() {
     return uniqueItems;
   };
   
-  displayedIds.add(heroMovie.id);
-
   const carousels = [
     { title: 'Trending Now', items: addAndFilter(trending.results) },
     { title: 'Top Rated Movies', items: addAndFilter(topRatedMovies.results) },
@@ -74,7 +72,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col">
-      <HeroBanner item={heroMovie} />
+      <HeroBanner items={heroMovies} />
       <div className="flex flex-col space-y-12 py-12">
         {carousels.map((carousel) => (
           <MovieCarousel
