@@ -122,9 +122,7 @@ export default function TVShowDetailsPage({ params }: { params: { id: string } }
                 <Badge key={genre.id} variant="secondary">{genre.name}</Badge>
               ))}
             </div>
-
-            <p className="mt-6 text-lg text-muted-foreground">{show.overview}</p>
-
+            
             <div className="mt-8 flex flex-wrap gap-4">
               <Button onClick={() => setShowPlayer(true)} size="lg">
                 <Film className="mr-2 h-5 w-5" /> Watch S1 E1
@@ -140,6 +138,9 @@ export default function TVShowDetailsPage({ params }: { params: { id: string } }
                 <Bookmark className="mr-2 h-5 w-5" /> Add to My List
               </Button>
             </div>
+
+            <p className="mt-6 text-lg text-muted-foreground">{show.overview}</p>
+
           </div>
         </div>
 

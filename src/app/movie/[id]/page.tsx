@@ -29,7 +29,8 @@ type MovieDetailsData = {
   recommendations: PaginatedResponse<Movie>;
 };
 
-export default function MovieDetailsPage({ params: { id } }: { params: { id: string } }) {
+export default function MovieDetailsPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const [data, setData] = useState<MovieDetailsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [showPlayer, setShowPlayer] = useState(false);
@@ -122,8 +123,6 @@ export default function MovieDetailsPage({ params: { id } }: { params: { id: str
               ))}
             </div>
 
-            <p className="mt-6 text-lg text-muted-foreground">{movie.overview}</p>
-
             <div className="mt-8 flex flex-wrap gap-4">
                <Button onClick={() => setShowPlayer(true)} size="lg">
                   <Film className="mr-2 h-5 w-5" /> Watch Now
@@ -139,6 +138,8 @@ export default function MovieDetailsPage({ params: { id } }: { params: { id: str
                 <Bookmark className="mr-2 h-5 w-5" /> Add to My List
               </Button>
             </div>
+            
+            <p className="mt-6 text-lg text-muted-foreground">{movie.overview}</p>
           </div>
         </div>
 
