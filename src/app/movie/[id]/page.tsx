@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, Clock, Star, Film } from 'lucide-react';
+import { Calendar, Clock, Star, Film, Bookmark } from 'lucide-react';
 import {
   getMovieDetails,
   getMovieCredits,
@@ -87,7 +87,7 @@ export default async function MovieDetailsPage({ params }: { params: { id: strin
 
             <p className="mt-6 text-lg text-muted-foreground">{movie.overview}</p>
 
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild size="lg">
                 <Link href={`/watch/movie/${movie.id}`}>
                   <Film className="mr-2 h-5 w-5" /> Watch Now
@@ -100,6 +100,9 @@ export default async function MovieDetailsPage({ params }: { params: { id: strin
                   </a>
                 </Button>
               )}
+               <Button variant="outline" size="lg">
+                <Bookmark className="mr-2 h-5 w-5" /> Add to My List
+              </Button>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, Clock, Star, Film, Tv } from 'lucide-react';
+import { Calendar, Clock, Star, Film, Tv, Bookmark } from 'lucide-react';
 import {
   getTvShowDetails,
   getTvShowCredits,
@@ -87,7 +87,7 @@ export default async function TVShowDetailsPage({ params }: { params: { id: stri
 
             <p className="mt-6 text-lg text-muted-foreground">{show.overview}</p>
 
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild size="lg">
                 <Link href={`/watch/tv/${show.id}/1/1`}>
                   <Film className="mr-2 h-5 w-5" /> Watch S1 E1
@@ -100,6 +100,9 @@ export default async function TVShowDetailsPage({ params }: { params: { id: stri
                   </a>
                 </Button>
               )}
+              <Button variant="outline" size="lg">
+                <Bookmark className="mr-2 h-5 w-5" /> Add to My List
+              </Button>
             </div>
           </div>
         </div>
