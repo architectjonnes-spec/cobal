@@ -11,9 +11,10 @@ import { MovieCard } from './movie-card';
 interface MovieCarouselProps {
   title: string;
   items: MediaItem[];
+  onRemoveItem?: (id: number) => void;
 }
 
-export function MovieCarousel({ title, items }: MovieCarouselProps) {
+export function MovieCarousel({ title, items, onRemoveItem }: MovieCarouselProps) {
   if (!items || items.length === 0) return null;
 
   return (
@@ -32,7 +33,7 @@ export function MovieCarousel({ title, items }: MovieCarouselProps) {
               key={item.id}
               className="pl-2 md:pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
             >
-              <MovieCard item={item} />
+              <MovieCard item={item} onRemove={onRemoveItem} />
             </CarouselItem>
           ))}
         </CarouselContent>
