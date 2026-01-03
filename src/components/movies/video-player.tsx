@@ -9,7 +9,7 @@ export function VideoPlayer({ src, title }: VideoPlayerProps) {
       <iframe
         src={src}
         title={title}
-        allow="autoplay; encrypted-media"
+        allow="autoplay; encrypted-media; picture-in-picture"
         allowFullScreen
         className="w-full h-full border-0"
       ></iframe>
