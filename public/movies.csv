@@ -1,0 +1,101 @@
+id,title,genre,release_year,rating
+1,"The Galactic Pursuit","Sci-Fi",2005,7.8
+2,"Echoes of Yesterday","Drama",1998,8.5
+3,"Midnight Serenade","Romance",2011,6.9
+4,"Code of the Streets","Action",2022,7.1
+5,"Jester's Gambit","Comedy",2003,6.5
+6,"The Last Outpost","Sci-Fi",2019,6.2
+7,"Whispers in the Wind","Drama",2015,7.9
+8,"Sunset Boulevard Dreams","Romance",1995,8.8
+9,"Final Retribution","Action",2008,6.7
+10,"The Laughing Corpse","Comedy",2021,5.9
+11,"Cosmic Drift","Sci-Fi",1989,7.3
+12,"A Forgotten Promise","Drama",2001,8.1
+13,"Parisian Hearts","Romance",2018,7.0
+14,"Double Cross","Action",1992,6.4
+15,"Goofball Express","Comedy",2007,6.8
+16,"Orion's Belt","Sci-Fi",2023,8.0
+17,"The Glimmering Path","Drama",1985,7.5
+18,"Love in the Time of Pixels","Romance",2020,6.6
+19,"Rogue Agent","Action",2013,7.2
+20,"Clown College","Comedy",1999,6.1
+21,"Cybernetic Dawn","Sci-Fi",2004,7.6
+22,"Shadows of a Doubt","Drama",2012,8.3
+23,"Venice Vows","Romance",2000,7.4
+24,"Hard Target","Action",2016,6.9
+25,"Absurdly Rich","Comedy",2010,5.7
+26,"Starship Odyssey","Sci-Fi",1991,8.2
+27,"The Weight of Silence","Drama",2006,7.7
+28,"Two Weeks in Tuscany","Romance",2014,6.3
+29,"Extreme Measures","Action",1997,7.0
+30,"The Prank Panel","Comedy",2024,6.2
+31,"Project Chimera","Sci-Fi",2002,7.1
+32,"Beneath the Surface","Drama",2017,8.6
+33,"An Unexpected Kiss","Romance",1994,7.9
+34,"Man on a Ledge","Action",2009,6.5
+35,"Silly Symphonies","Comedy",1990,7.3
+36,"The Andromeda Strain 2","Sci-Fi",2013,6.8
+37,"Fading Memories","Drama",1988,8.4
+38,"First Date Fiasco","Romance",2022,6.0
+39,"No Way Out","Action",2001,7.5
+40,"Weekend at Bernie's House","Comedy",2019,5.5
+41,"Galaxy Quest Jr.","Sci-Fi",1996,7.9
+42,"The Long Road Home","Drama",2005,8.7
+43,"Love, Actually Again","Romance",2016,7.2
+44,"The Enforcer","Action",2020,6.3
+45,"Just Kidding","Comedy",2004,6.9
+46,"Titan's Fall","Sci-Fi",2011,8.1
+47,"Where the River Bends","Drama",1993,7.6
+48,"A Summer to Remember","Romance",2008,6.7
+49,"Rapid Fire","Action",1987,7.1
+50,"Fools Gold","Comedy",2023,5.8
+51,"Beyond the Void","Sci-Fi",2007,7.4
+52,"The Inheritance","Drama",2015,8.0
+53,"Meet Cute","Romance",1999,7.5
+54,"Extraction Point","Action",2021,6.6
+55,"The Stand-Up","Comedy",1986,7.7
+56,"Europa Report","Sci-Fi",2018,8.3
+57,"The Final Act","Drama",2003,7.8
+58,"When We Met","Romance",2012,6.4
+59,"Strike Force","Action",1995,6.9
+60,"The Comedy Club","Comedy",2010,6.1
+61,"Zero Gravity","Sci-Fi",2000,7.2
+62,"The Glass House","Drama",2022,8.5
+63,"Meant to Be","Romance",2006,7.1
+64,"Locked Down","Action",2017,6.2
+65,"Seriously Funny","Comedy",1991,7.0
+66,"Interstellar Crossing","Sci-Fi",2014,8.8
+67,"A Journey's End","Drama",1989,7.9
+68,"Love on the Run","Romance",2019,6.5
+69,"The Negotiator","Action",2002,7.7
+70,"Gag Reel","Comedy",2020,5.6
+71,"Planet of the Robots","Sci-Fi",1992,7.3
+72,"Broken Ties","Drama",2011,8.2
+73,"One More Chance","Romance",1997,7.8
+74,"Under Siege 3","Action",2024,6.0
+75,"Laugh Riot","Comedy",2005,6.7
+76,"The Mars Mission","Sci-Fi",2016,8.4
+77,"The Silent Witness","Drama",2009,7.5
+78,"Just Friends","Romance",2013,6.8
+79,"Lethal Contract","Action",1998,7.1
+80,"The Funny Farm","Comedy",1994,6.3
+81,"A.I. Uprising","Sci-Fi",2021,7.9
+82,"Echo Park","Drama",2007,8.1
+83,"Picture Perfect","Romance",2023,6.2
+84,"Against the Clock","Action",2004,6.9
+85,"Slapstick","Comedy",2018,5.9
+86,"Lost in Space","Sci-Fi",1990,8.5
+87,"The Homecoming","Drama",2019,7.7
+88,"Forever Yours","Romance",2001,7.4
+89,"The Gauntlet","Action",2012,6.5
+90,"Just Joking","Comedy",1988,7.2
+91,"Space Pirates","Sci-Fi",2022,7.0
+92,"The Longest Day","Drama",1996,8.6
+93,"Destined for You","Romance",2010,6.6
+94,"Silent Threat","Action",2008,6.1
+95,"Comedy of Errors","Comedy",2015,6.4
+96,"The Last Starfighter","Sci-Fi",1985,8.9
+97,"The Pianist","Drama",2002,9.0
+98,"A Walk in the Clouds","Romance",1995,7.9
+99,"Triple Threat","Action",2023,7.2
+100,"The Grand Finale","Comedy",2024,5.4
