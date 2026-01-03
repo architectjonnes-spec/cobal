@@ -18,7 +18,7 @@ import { Separator } from '@/components/ui/separator';
 import { MovieCarousel } from '@/components/movies/movie-carousel';
 import { CastList } from '@/components/movies/cast-list';
 import Loading from '@/app/loading';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
 
 type TVShowDetailsData = {
@@ -29,14 +29,16 @@ type TVShowDetailsData = {
   recommendations: PaginatedResponse<TVShow>;
 };
 
-export default function TVShowDetailsPage({ params }: { params: { id: string } }) {
-    const { id } = params;
+export default function TVShowDetailsPage() {
+    const params = useParams();
+    const id = Array.isArray(params.id) ? params.id[0] : params.id;
     const [data, setData] = useState<TVShowDetailsData | null>(null);
     const [loading, setLoading] = useState(true);
     const [showPlayer, setShowPlayer] = useState(false);
     
     useEffect(() => {
         async function fetchData() {
+        if (!id) return;
         try {
             const [show, credits, videos, similar, recommendations] = await Promise.all([
                 getTvShowDetails(id),
