@@ -29,7 +29,8 @@ type TVShowDetailsData = {
   recommendations: PaginatedResponse<TVShow>;
 };
 
-export default function TVShowDetailsPage({ params: { id } }: { params: { id: string } }) {
+export default function TVShowDetailsPage({ params }: { params: { id: string } }) {
+    const { id } = params;
     const [data, setData] = useState<TVShowDetailsData | null>(null);
     const [loading, setLoading] = useState(true);
     const [showPlayer, setShowPlayer] = useState(false);
