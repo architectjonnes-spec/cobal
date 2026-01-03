@@ -26,6 +26,8 @@ import { CastList } from '@/components/movies/cast-list';
 import Loading from '@/app/loading';
 import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 type TVShowDetailsData = {
   show: TVShow;
@@ -98,7 +100,14 @@ export default function TVShowDetailsPage() {
   const trailer = videos.results.find(
     (v) => v.type === 'Trailer' && v.site === 'YouTube'
   );
-  const streamUrl = `https://vidsrc.to/embed/tv/${show.id}/1/1`;
+  
+  // Default to season 1, episode 1. This could be improved with state management for season/episode selection.
+  const season = 1;
+  const episode = 1;
+
+  const vidsrcUrl = `https://vidsrc.to/embed/tv/${show.id}/${season}/${episode}`;
+  const embed2Url = `https://www.2embed.cc/embed/tmdb/tv?id=${show.id}&s=${season}&e=${episode}`;
+
 
   return (
     <div className="flex flex-col">
@@ -176,12 +185,22 @@ export default function TVShowDetailsPage() {
             <p className="mt-6 text-lg text-muted-foreground">
               {show.overview}
             </p>
-
-             <div className="mt-8">
-                <VideoPlayer src={streamUrl} title={`Watch ${show.name}`} />
-            </div>
-
           </div>
+        </div>
+
+        <div className="mt-12">
+          <Tabs defaultValue="server1" className="w-full">
+            <TabsList>
+              <TabsTrigger value="server1">Server 1</TabsTrigger>
+              <TabsTrigger value="server2">Server 2</TabsTrigger>
+            </TabsList>
+            <TabsContent value="server1">
+              <VideoPlayer src={vidsrcUrl} title={`Watch ${show.name} - Server 1`} />
+            </TabsContent>
+            <TabsContent value="server2">
+              <VideoPlayer src={embed2Url} title={`Watch ${show.name} - Server 2`} />
+            </TabsContent>
+          </Tabs>
         </div>
 
         <div className="mt-12">

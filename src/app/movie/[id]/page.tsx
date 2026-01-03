@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Clock, Star, Bookmark } from 'lucide-react';
+import { Calendar, Clock, Star, Bookmark, PlayCircle } from 'lucide-react';
 import {
   getMovieDetails,
   getMovieCredits,
@@ -26,6 +26,7 @@ import { CastList } from '@/components/movies/cast-list';
 import Loading from '@/app/loading';
 import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type MovieDetailsData = {
   movie: Movie;
@@ -98,7 +99,9 @@ export default function MovieDetailsPage() {
   const trailer = videos.results.find(
     (v) => v.type === 'Trailer' && v.site === 'YouTube'
   );
-  const streamUrl = `https://vidsrc.to/embed/movie/${movie.id}`;
+  
+  const vidsrcUrl = `https://vidsrc.to/embed/movie/${movie.id}`;
+  const embed2Url = `https://www.2embed.cc/embed/tmdb/movie?id=${movie.id}`;
 
   return (
     <div className="flex flex-col">
@@ -176,12 +179,22 @@ export default function MovieDetailsPage() {
             <p className="mt-6 text-lg text-muted-foreground">
               {movie.overview}
             </p>
-            
-            <div className="mt-8">
-              <VideoPlayer src={streamUrl} title={`Watch ${movie.title}`} />
-            </div>
-
           </div>
+        </div>
+
+        <div className="mt-12">
+           <Tabs defaultValue="server1" className="w-full">
+              <TabsList>
+                <TabsTrigger value="server1">Server 1</TabsTrigger>
+                <TabsTrigger value="server2">Server 2</TabsTrigger>
+              </TabsList>
+              <TabsContent value="server1">
+                <VideoPlayer src={vidsrcUrl} title={`Watch ${movie.title} - Server 1`} />
+              </TabsContent>
+              <TabsContent value="server2">
+                <VideoPlayer src={embed2Url} title={`Watch ${movie.title} - Server 2`} />
+              </TabsContent>
+            </Tabs>
         </div>
 
         <div className="mt-12">
