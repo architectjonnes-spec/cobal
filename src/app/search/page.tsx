@@ -26,7 +26,6 @@ function SearchInput() {
   };
 
   useEffect(() => {
-    // Sync input field if query changes via back/forward navigation
     setQuery(searchParams.get('q') || '');
   }, [searchParams]);
 
@@ -53,7 +52,7 @@ function SearchResults() {
   const searchParams = useSearchParams()
   const query = searchParams.get('q')
   const [results, setResults] = useState<MediaItem[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     if (query) {
@@ -74,7 +73,7 @@ function SearchResults() {
     }
   }, [query])
 
-  if (!query) {
+  if (!query && !loading) {
     return (
         <div className="text-center pt-16">
             <Search className="mx-auto h-16 w-16 text-muted-foreground" />
@@ -86,9 +85,9 @@ function SearchResults() {
 
   return (
     <div>
-      <h1 className="text-3xl font-headline font-bold mb-6">
+      {query && <h1 className="text-3xl font-headline font-bold mb-6">
         Results for &quot;{query}&quot;
-      </h1>
+      </h1>}
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
           {Array.from({ length: 12 }).map((_, i) => (
@@ -102,10 +101,12 @@ function SearchResults() {
           ))}
         </div>
       ) : (
-        <div className="text-center pt-16">
-          <h2 className="text-xl font-headline">No results found</h2>
-          <p className="text-muted-foreground">Try a different search term.</p>
-        </div>
+        query && !loading && (
+          <div className="text-center pt-16">
+            <h2 className="text-xl font-headline">No results found</h2>
+            <p className="text-muted-foreground">Try a different search term.</p>
+          </div>
+        )
       )}
     </div>
   )

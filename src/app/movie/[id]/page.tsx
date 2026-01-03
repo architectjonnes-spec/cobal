@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -36,37 +37,31 @@ type MovieDetailsData = {
 
 // Helper to extract ID from slug
 function getIdFromSlug(slug: string): string | null {
+    if (!slug) return null;
     const match = slug.match(/-(\d+)$/);
-    return match ? match[1] : null;
+    if (match) return match[1];
+    if (!isNaN(Number(slug))) return slug;
+    return null;
 }
 
 export default function MovieDetailsPage() {
   const params = useParams();
   const slug = Array.isArray(params.id) ? params.id[0] : params.id;
-  const [id, setId] = useState<string | null>(null);
+  const [id, setId] = useState<string | null>(() => getIdFromSlug(slug));
   const [data, setData] = useState<MovieDetailsData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (slug) {
-        const extractedId = getIdFromSlug(slug);
-        if (extractedId) {
-            setId(extractedId);
-        } else {
-            // Handle case where slug is just an ID for backward compatibility
-            // or if the URL format is different
-            if (!isNaN(Number(slug))) {
-              setId(slug);
-            } else {
-              notFound();
-            }
-        }
-    }
+    const newId = getIdFromSlug(slug);
+    setId(newId);
   }, [slug]);
 
   useEffect(() => {
     async function fetchData() {
-      if (!id) return;
+      if (!id) {
+        if (slug) notFound();
+        return;
+      };
       try {
         setLoading(true);
         const [movie, credits, videos, similar, recommendations] =
@@ -89,7 +84,7 @@ export default function MovieDetailsPage() {
       }
     }
     fetchData();
-  }, [id]);
+  }, [id, slug]);
 
   if (loading) {
     return <Loading />;
