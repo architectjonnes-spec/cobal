@@ -29,7 +29,7 @@ type MovieDetailsData = {
   recommendations: PaginatedResponse<Movie>;
 };
 
-export default function MovieDetailsPage({ params }: { params: { id: string } }) {
+export default function MovieDetailsPage({ params: { id } }: { params: { id: string } }) {
   const [data, setData] = useState<MovieDetailsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [showPlayer, setShowPlayer] = useState(false);
@@ -38,11 +38,11 @@ export default function MovieDetailsPage({ params }: { params: { id: string } })
     async function fetchData() {
       try {
         const [movie, credits, videos, similar, recommendations] = await Promise.all([
-          getMovieDetails(params.id),
-          getMovieCredits(params.id),
-          getMovieVideos(params.id),
-          getSimilarMovies(params.id),
-          getRecommendedMovies(params.id),
+          getMovieDetails(id),
+          getMovieCredits(id),
+          getMovieVideos(id),
+          getSimilarMovies(id),
+          getRecommendedMovies(id),
         ]);
         if (!movie) {
           notFound();
@@ -56,7 +56,7 @@ export default function MovieDetailsPage({ params }: { params: { id: string } })
       }
     }
     fetchData();
-  }, [params.id]);
+  }, [id]);
 
   if (loading) {
     return <Loading />;

@@ -29,7 +29,7 @@ type TVShowDetailsData = {
   recommendations: PaginatedResponse<TVShow>;
 };
 
-export default function TVShowDetailsPage({ params }: { params: { id: string } }) {
+export default function TVShowDetailsPage({ params: { id } }: { params: { id: string } }) {
     const [data, setData] = useState<TVShowDetailsData | null>(null);
     const [loading, setLoading] = useState(true);
     const [showPlayer, setShowPlayer] = useState(false);
@@ -38,11 +38,11 @@ export default function TVShowDetailsPage({ params }: { params: { id: string } }
         async function fetchData() {
         try {
             const [show, credits, videos, similar, recommendations] = await Promise.all([
-                getTvShowDetails(params.id),
-                getTvShowCredits(params.id),
-                getTvShowVideos(params.id),
-                getSimilarTvShows(params.id),
-                getRecommendedTvShows(params.id),
+                getTvShowDetails(id),
+                getTvShowCredits(id),
+                getTvShowVideos(id),
+                getSimilarTvShows(id),
+                getRecommendedTvShows(id),
             ]);
             if (!show) {
                 notFound();
@@ -56,7 +56,7 @@ export default function TVShowDetailsPage({ params }: { params: { id: string } }
         }
         }
         fetchData();
-    }, [params.id]);
+    }, [id]);
 
     if (loading) {
         return <Loading />;
