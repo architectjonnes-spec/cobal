@@ -22,12 +22,23 @@ export interface Movie extends BaseItem {
   media_type?: 'movie';
 }
 
+export interface Season {
+  air_date: string;
+  episode_count: number;
+  id: number;
+  name: string;
+  overview: string;
+  poster_path: string;
+  season_number: number;
+}
+
 export interface TVShow extends BaseItem {
   name: string;
   first_air_date: string;
   episode_run_time: number[];
   number_of_seasons: number;
   number_of_episodes: number;
+  seasons?: Season[];
   media_type?: 'tv';
 }
 

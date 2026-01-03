@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Tv, Star, Bookmark, PlayCircle, X } from 'lucide-react';
+import { Calendar, Tv, Star, Bookmark } from 'lucide-react';
 import {
   getTvShowDetails,
   getTvShowCredits,
@@ -28,6 +28,7 @@ import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { addToContinueWatching } from '@/components/movies/continue-watching';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 type TVShowDetailsData = {
@@ -53,6 +54,9 @@ export default function TVShowDetailsPage() {
   const [id, setId] = useState<string | null>(() => getIdFromSlug(slug));
   const [data, setData] = useState<TVShowDetailsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [selectedSeason, setSelectedSeason] = useState<number>(1);
+  const [selectedEpisode, setSelectedEpisode] = useState<number>(1);
+
 
   useEffect(() => {
     const newId = getIdFromSlug(slug);
@@ -91,6 +95,16 @@ export default function TVShowDetailsPage() {
     fetchData();
   }, [id, slug]);
 
+  const handleSeasonChange = (seasonNumber: string) => {
+    setSelectedSeason(Number(seasonNumber));
+    setSelectedEpisode(1); // Reset to first episode when season changes
+  };
+
+  const handleEpisodeChange = (episodeNumber: string) => {
+    setSelectedEpisode(Number(episodeNumber));
+  };
+
+
   if (loading) {
     return <Loading />;
   }
@@ -104,13 +118,10 @@ export default function TVShowDetailsPage() {
     (v) => v.type === 'Trailer' && v.site === 'YouTube'
   );
   
-  // Default to season 1, episode 1. This could be improved with state management for season/episode selection.
-  const season = 1;
-  const episode = 1;
+  const vidsrcUrl = `https://vidsrc.to/embed/tv/${show.id}/${selectedSeason}/${selectedEpisode}`;
+  const embed2Url = `https://www.2embed.cc/embed/tmdb/tv?id=${show.id}&s=${selectedSeason}&e=${selectedEpisode}`;
 
-  const vidsrcUrl = `https://vidsrc.to/embed/tv/${show.id}/${season}/${episode}`;
-  const embed2Url = `https://www.2embed.cc/embed/tmdb/tv?id=${show.id}&s=${season}&e=${episode}`;
-
+  const currentSeason = show.seasons?.find(s => s.season_number === selectedSeason);
 
   return (
     <>
@@ -193,16 +204,45 @@ export default function TVShowDetailsPage() {
           </div>
 
             <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto my-12 shadow-2xl">
+                <div className="p-4 flex flex-col sm:flex-row gap-4">
+                    <Select onValueChange={handleSeasonChange} value={String(selectedSeason)}>
+                        <SelectTrigger className="w-full sm:w-[180px] bg-neutral-800 border-neutral-700">
+                            <SelectValue placeholder="Select Season" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {show.seasons?.filter(s => s.season_number > 0).map(s => (
+                                <SelectItem key={s.id} value={String(s.season_number)}>
+                                    Season {s.season_number}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    {currentSeason && (
+                         <Select onValueChange={handleEpisodeChange} value={String(selectedEpisode)}>
+                            <SelectTrigger className="w-full sm:w-[180px] bg-neutral-800 border-neutral-700">
+                                <SelectValue placeholder="Select Episode" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {Array.from({ length: currentSeason.episode_count }, (_, i) => i + 1).map(ep => (
+                                    <SelectItem key={ep} value={String(ep)}>
+                                        Episode {ep}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    )}
+                </div>
+
                <Tabs defaultValue="server1" className="w-full flex flex-col">
                 <TabsList className="m-2 bg-neutral-800 self-center">
                   <TabsTrigger value="server1">Server 1</TabsTrigger>
                   <TabsTrigger value="server2">Server 2</TabsTrigger>
                 </TabsList>
                 <TabsContent value="server1" className="flex-grow aspect-video">
-                  <VideoPlayer src={vidsrcUrl} title={`Watch ${show.name} - Server 1`} />
+                  <VideoPlayer src={vidsrcUrl} title={`Watch ${show.name} - S${selectedSeason}E${selectedEpisode} - Server 1`} />
                 </TabsContent>
                 <TabsContent value="server2" className="flex-grow aspect-video">
-                  <VideoPlayer src={embed2Url} title={`Watch ${show.name} - Server 2`} />
+                  <VideoPlayer src={embed2Url} title={`Watch ${show.name} - S${selectedSeason}E${selectedEpisode} - Server 2`} />
                 </TabsContent>
               </Tabs>
             </div>
