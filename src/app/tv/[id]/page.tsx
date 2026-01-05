@@ -26,7 +26,6 @@ import { CastList } from '@/components/movies/cast-list';
 import Loading from '@/app/loading';
 import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { addToContinueWatching } from '@/components/movies/continue-watching';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
@@ -118,8 +117,7 @@ export default function TVShowDetailsPage() {
     (v) => v.type === 'Trailer' && v.site === 'YouTube'
   );
   
-  const vidsrcUrl = `https://vidsrc.to/embed/tv/${show.id}/${selectedSeason}/${selectedEpisode}`;
-  const embed2Url = `https://www.2embed.cc/embed/tmdb/tv?id=${show.id}&s=${selectedSeason}&e=${selectedEpisode}`;
+  const streamUrl = `https://www.2embed.cc/embedtv/${show.id}&s=${selectedSeason}&e=${selectedEpisode}`;
 
   const currentSeason = show.seasons?.find(s => s.season_number === selectedSeason);
 
@@ -233,18 +231,7 @@ export default function TVShowDetailsPage() {
                     )}
                 </div>
 
-               <Tabs defaultValue="server1" className="w-full flex flex-col">
-                <TabsList className="m-2 bg-neutral-800 self-center">
-                  <TabsTrigger value="server1">Server 1</TabsTrigger>
-                  <TabsTrigger value="server2">Server 2</TabsTrigger>
-                </TabsList>
-                <TabsContent value="server1" className="flex-grow aspect-video">
-                  <VideoPlayer src={vidsrcUrl} title={`Watch ${show.name} - S${selectedSeason}E${selectedEpisode} - Server 1`} />
-                </TabsContent>
-                <TabsContent value="server2" className="flex-grow aspect-video">
-                  <VideoPlayer src={embed2Url} title={`Watch ${show.name} - S${selectedSeason}E${selectedEpisode} - Server 2`} />
-                </TabsContent>
-              </Tabs>
+               <VideoPlayer src={streamUrl} title={`Watch ${show.name} - S${selectedSeason}E${selectedEpisode}`} />
             </div>
 
           <div className="mt-12">

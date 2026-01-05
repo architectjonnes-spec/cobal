@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 export default async function WatchMoviePage({ params }: { params: { id: string } }) {
   const movie = await getMovieDetails(params.id).catch(() => notFound());
 
-  const streamUrl = `https://vidsrc.to/embed/movie/${params.id}`;
+  const streamUrl = `https://www.2embed.cc/embed/${params.id}`;
 
   return (
     <div className="min-h-screen bg-black flex flex-col">

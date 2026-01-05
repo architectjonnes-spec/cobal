@@ -26,7 +26,6 @@ import { CastList } from '@/components/movies/cast-list';
 import Loading from '@/app/loading';
 import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { addToContinueWatching } from '@/components/movies/continue-watching';
 
 
@@ -104,8 +103,7 @@ export default function MovieDetailsPage() {
     (v) => v.type === 'Trailer' && v.site === 'YouTube'
   );
   
-  const vidsrcUrl = `https://vidsrc.to/embed/movie/${movie.id}`;
-  const embed2Url = `https://www.2embed.cc/embed/tmdb/movie?id=${movie.id}`;
+  const streamUrl = `https://www.2embed.cc/embed/${movie.id}`;
 
   return (
     <>
@@ -188,18 +186,7 @@ export default function MovieDetailsPage() {
           </div>
           
            <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto my-12 shadow-2xl">
-              <Tabs defaultValue="server1" className="w-full flex flex-col">
-                <TabsList className="m-2 bg-neutral-800 self-center">
-                  <TabsTrigger value="server1">Server 1</TabsTrigger>
-                  <TabsTrigger value="server2">Server 2</TabsTrigger>
-                </TabsList>
-                <TabsContent value="server1" className="flex-grow aspect-video">
-                  <VideoPlayer src={vidsrcUrl} title={`Watch ${movie.title} - Server 1`} />
-                </TabsContent>
-                <TabsContent value="server2" className="flex-grow aspect-video">
-                  <VideoPlayer src={embed2Url} title={`Watch ${movie.title} - Server 2`} />
-                </TabsContent>
-              </Tabs>
+              <VideoPlayer src={streamUrl} title={`Watch ${movie.title}`} />
             </div>
 
 
