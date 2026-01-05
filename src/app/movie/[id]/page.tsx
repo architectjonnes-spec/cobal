@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Clock, Star, Bookmark, PlayCircle, X } from 'lucide-react';
+import { Calendar, Clock, Star, Bookmark } from 'lucide-react';
 import {
   getMovieDetails,
   getMovieCredits,
@@ -27,6 +27,7 @@ import Loading from '@/app/loading';
 import { notFound, useParams } from 'next/navigation';
 import { VideoPlayer } from '@/components/movies/video-player';
 import { addToContinueWatching } from '@/components/movies/continue-watching';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 
 type MovieDetailsData = {
@@ -103,7 +104,8 @@ export default function MovieDetailsPage() {
     (v) => v.type === 'Trailer' && v.site === 'YouTube'
   );
   
-  const streamUrl = `https://www.2embed.cc/embed/${movie.id}`;
+  const vidsrcUrl = `https://vidsrc.to/embed/movie/${movie.id}`;
+  const embed2Url = `https://www.2embed.cc/embed/${movie.id}`;
 
   return (
     <>
@@ -185,9 +187,24 @@ export default function MovieDetailsPage() {
             </div>
           </div>
           
-           <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto my-12 shadow-2xl">
-              <VideoPlayer src={streamUrl} title={`Watch ${movie.title}`} />
-            </div>
+           <div className="my-12">
+            <Tabs defaultValue="server1" className="w-full">
+              <TabsList className="grid w-full grid-cols-2 max-w-sm mx-auto">
+                <TabsTrigger value="server1">Server 1</TabsTrigger>
+                <TabsTrigger value="server2">Server 2</TabsTrigger>
+              </TabsList>
+              <TabsContent value="server1">
+                <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto mt-4 shadow-2xl">
+                  <VideoPlayer src={vidsrcUrl} title={`Watch ${movie.title} - Server 1`} />
+                </div>
+              </TabsContent>
+              <TabsContent value="server2">
+                <div className="bg-black rounded-lg overflow-hidden w-full max-w-4xl mx-auto mt-4 shadow-2xl">
+                  <VideoPlayer src={embed2Url} title={`Watch ${movie.title} - Server 2`} />
+                </div>
+              </TabsContent>
+            </Tabs>
+          </div>
 
 
           <div className="mt-12">
