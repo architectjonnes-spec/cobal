@@ -22,7 +22,11 @@ async function fetchFromTMDB<T>(endpoint: string, params: Record<string, string>
 
 export function getImageUrl(path: string | null, size: 'w500' | 'w780' | 'w1280' | 'original' = 'w500') {
   if (!path) {
-    return '/placeholder.svg'; // Or a proper placeholder image
+    if (size === 'original') { // This is used for backdrops
+      return 'https://placehold.co/1280x720/334155/e2e8f0?text=No+Image';
+    }
+    // Most other uses are posters
+    return 'https://placehold.co/500x750/334155/e2e8f0?text=No+Image';
   }
   return `https://image.tmdb.org/t/p/${size}${path}`;
 }
