@@ -8,7 +8,7 @@ import {
   getTopRatedTvShows,
   getTrending,
 } from '@/lib/tmdb';
-import type { Movie, TVShow } from '@/lib/types';
+import type { Movie, TVShow, MediaItem } from '@/lib/types';
 import { ContinueWatching } from '@/components/movies/continue-watching';
 
 export default async function Home() {
@@ -48,8 +48,13 @@ export default async function Home() {
 
   const displayedIds = new Set<number>(heroMovies.map(m => m.id));
 
-  const addAndFilter = (items: (Movie | TVShow)[]) => {
-    const uniqueItems = items.filter((item) => !displayedIds.has(item.id));
+  const addAndFilter = (items: MediaItem[]) => {
+    const uniqueItems = items.filter(
+      (item) =>
+        (item.media_type === 'movie' || item.media_type === 'tv') &&
+        !displayedIds.has(item.id) &&
+        item.poster_path
+    );
     uniqueItems.forEach((item) => displayedIds.add(item.id));
     return uniqueItems;
   };
